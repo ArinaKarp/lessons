@@ -1,15 +1,23 @@
 """Tkinter stack visualization for both tasks; Python 3.10+."""
+from pathlib import Path
+import sys
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from lessons_ui import PlaybackMixin, enhance_view, paint, ui_font
 import tkinter as tk
 from tkinter import messagebox, ttk
 
-from algorithms import bracket_steps, next_smaller_steps
+from task_3.algorithms import bracket_steps, next_smaller_steps
 
 
-BG, PANEL, TEXT = "#101827", "#192438", "#e5edf9"
+BG, PANEL, TEXT = paint("#101827"), paint("#192438"), paint("#e5edf9")
 BRACKETS, SMALLER = "1. Получение ПСП", "2. Ближайший меньший"
 
 
-class Visualizer:
+@enhance_view
+class Visualizer(PlaybackMixin):
     def __init__(self, root):
         self.root = root
         root.title("Задание 3 • Алгоритмы со стеком")
@@ -27,15 +35,10 @@ class Visualizer:
         self.result = tk.StringVar()
         self.stats = tk.StringVar()
         self.explanation = tk.StringVar()
-        style = ttk.Style(root)
-        style.theme_use("clam")
-        style.configure("TFrame", background=BG)
-        style.configure("TLabel", background=BG, foreground=TEXT, font=("Segoe UI", 10))
-        style.configure("TButton", padding=(12, 8), font=("Segoe UI", 10))
         body = ttk.Frame(root, padding=24)
         body.pack(fill="both", expand=True)
-        ttk.Label(body, text="STACKS / ЗАДАНИЕ 03", foreground="#93c5fd", font=("Segoe UI", 11, "bold")).pack(anchor="w")
-        ttk.Label(body, text="Стек: сохранить или удалить", font=("Segoe UI", 25, "bold")).pack(anchor="w", pady=(6, 14))
+        ttk.Label(body, text="ЗАДАНИЕ 03", foreground=paint("#93c5fd"), font=(ui_font(), 11, "bold")).pack(anchor="w")
+        ttk.Label(body, text="Стек: сохранить или удалить", font=(ui_font(), 25, "bold")).pack(anchor="w", pady=(6, 14))
         row = ttk.Frame(body)
         row.pack(fill="x")
         mode = ttk.Combobox(row, textvariable=self.mode, values=[BRACKETS, SMALLER], state="readonly", width=28)
@@ -46,12 +49,12 @@ class Visualizer:
         row.pack(fill="x", pady=12)
         ttk.Label(row, text="Входные данные").pack(side="left", padx=(0, 10))
         ttk.Entry(row, textvariable=self.input).pack(side="left", fill="x", expand=True)
-        ttk.Label(body, text="ПСП: только ( и ). Массив: целые числа через пробел или запятую, N определяется автоматически.", foreground="#9eacc2", wraplength=880).pack(anchor="w")
+        ttk.Label(body, text="ПСП: только ( и ). Массив: целые числа через пробел или запятую, N определяется автоматически.", foreground=paint("#9eacc2"), wraplength=880).pack(anchor="w")
         ttk.Label(body, textvariable=self.explanation, wraplength=880).pack(anchor="w", pady=12)
         self.canvas = tk.Canvas(body, background=PANEL, highlightthickness=0, height=330)
         self.canvas.pack(fill="both", expand=True)
         self.canvas.bind("<Configure>", lambda _: self.draw())
-        ttk.Label(body, text="Жёлтый — текущий элемент    Зелёный — пара / найденный ответ    Розовый — удалить / убрать из стека", foreground="#9eacc2", wraplength=880).pack(anchor="w", pady=8)
+        ttk.Label(body, text="Жёлтый — текущий элемент    Зелёный — пара / найденный ответ    Розовый — удалить / убрать из стека", foreground=paint("#9eacc2"), wraplength=880).pack(anchor="w", pady=8)
         row = ttk.Frame(body)
         row.pack(fill="x", pady=10)
         ttk.Button(row, text="Применить / сброс", command=self.reset).pack(side="left")
@@ -60,18 +63,12 @@ class Visualizer:
         ttk.Button(row, text="Шаг →", command=self.step_once).pack(side="left")
         ttk.Label(row, text="Скорость").pack(side="left", padx=(20, 8))
         ttk.Scale(row, from_=1, to=100, variable=self.speed).pack(side="left", fill="x", expand=True)
-        ttk.Label(body, textvariable=self.stats, font=("Segoe UI", 11, "bold")).pack(anchor="w", pady=6)
+        ttk.Label(body, textvariable=self.stats, font=(ui_font(), 11, "bold")).pack(anchor="w", pady=6)
         ttk.Label(body, textvariable=self.status, wraplength=880).pack(anchor="w", pady=6)
-        ttk.Label(body, textvariable=self.result, foreground="#34d399", wraplength=880).pack(anchor="w", pady=6)
+        ttk.Label(body, textvariable=self.result, foreground=paint("#34d399"), wraplength=880).pack(anchor="w", pady=6)
         root.protocol("WM_DELETE_WINDOW", self.close)
         self.reset()
 
-    def pause(self):
-        self.running = False
-        if self.timer is not None:
-            self.root.after_cancel(self.timer)
-            self.timer = None
-        self.play_button.configure(text="▶ Старт")
 
     def example(self):
         self.input.set("())(()" if self.mode.get() == BRACKETS else "1 2 3 2 1 4 2 5 3 1")
@@ -111,7 +108,7 @@ class Visualizer:
         if self.finished:
             return
         try:
-            step = self.frame = next(self.iterator)
+            step = self.frame = self.next_step()
         except StopIteration:
             self.finished = True
             self.pause()
@@ -147,24 +144,8 @@ class Visualizer:
         self.stats.set(f"Шаги: {self.steps}    Размер стека: {len(self.stack)}" + (f"    Удалений: {len(self.removed)}" if self.is_brackets else ""))
         self.draw()
 
-    def tick(self):
-        self.timer = None
-        if self.running:
-            self.advance()
-            if self.running:
-                self.timer = self.root.after(max(10, int(1010 - self.speed.get() * 10)), self.tick)
 
-    def toggle(self):
-        if self.running:
-            self.pause()
-        elif not self.finished:
-            self.running = True
-            self.play_button.configure(text="Ⅱ Пауза")
-            self.tick()
 
-    def step_once(self):
-        self.pause()
-        self.advance()
 
     def draw(self):
         self.canvas.delete("all")
@@ -178,33 +159,33 @@ class Visualizer:
         frame = self.frame
         current = frame.index if frame else (0 if self.is_brackets else max(0, len(self.data) - 1))
         start = min(max(0, current - count // 2), max(0, len(self.data) - count))
-        self.canvas.create_text(18, 22, text=f"Окно индексов: {start}…{min(len(self.data), start + count) - 1}" if self.data else "Пустая последовательность", anchor="w", fill="#9eacc2")
+        self.canvas.create_text(18, 22, text=f"Окно индексов: {start}…{min(len(self.data), start + count) - 1}" if self.data else "Пустая последовательность", anchor="w", fill=paint("#9eacc2"))
         self.canvas.create_text(18, 82, text="Скобки" if self.is_brackets else "Массив", anchor="w", fill=TEXT)
         if not self.is_brackets:
             self.canvas.create_text(18, 140, text="Ответ", anchor="w", fill=TEXT)
         for column, index in enumerate(range(start, min(len(self.data), start + count))):
             x = left + column * cell
-            color = "#334155"
+            color = paint("#334155")
             if self.is_brackets and index in self.paired:
-                color = "#34d399"
+                color = paint("#34d399")
             if frame and index == current:
-                color = "#fbbf24"
+                color = paint("#fbbf24")
             if frame and frame.action in ("pair", "answer") and index == frame.related:
-                color = "#34d399"
+                color = paint("#34d399")
             if index in self.removed or (frame and frame.action == "pop" and index == frame.related):
-                color = "#fb7185"
-            self.canvas.create_text(x + cell / 2 - 2, 48, text=str(index), fill="#9eacc2", font=("Consolas", 9))
+                color = paint("#fb7185")
+            self.canvas.create_text(x + cell / 2 - 2, 48, text=str(index), fill=paint("#9eacc2"), font=("Consolas", 9))
             self.canvas.create_rectangle(x, 62, x + cell - 4, 102, fill=color, outline="")
             value = str(self.data[index])
-            self.canvas.create_text(x + cell / 2 - 2, 82, text=value[:7] + ("…" if len(value) > 7 else ""), fill=TEXT if color == "#334155" else BG, font=("Consolas", 12, "bold"))
+            self.canvas.create_text(x + cell / 2 - 2, 82, text=value[:7] + ("…" if len(value) > 7 else ""), fill=TEXT if color == paint("#334155") else BG, font=("Consolas", 12, "bold"))
             if not self.is_brackets:
                 answer = self.answers[index]
-                self.canvas.create_text(x + cell / 2 - 2, 140, text="·" if answer is None else str(answer), fill="#34d399", font=("Consolas", 12))
-        self.canvas.create_text(18, 190, text="СТЕК (слева дно → справа вершина)", anchor="w", fill="#c084fc")
+                self.canvas.create_text(x + cell / 2 - 2, 140, text="·" if answer is None else str(answer), fill=paint("#34d399"), font=("Consolas", 12))
+        self.canvas.create_text(18, 190, text="СТЕК (слева дно → справа вершина)", anchor="w", fill=paint("#c084fc"))
         visible = self.stack[-12:]
         labels = [str(i) if self.is_brackets else f"{i}:{self.data[i]}" for i in visible]
         self.canvas.create_text(18, 220, text=("…  " if len(self.stack) > 12 else "") + ("  |  ".join(labels) or "пусто"), anchor="w", fill=TEXT, font=("Consolas", 11), width=max(100, w - 36))
-        self.canvas.create_text(18, 280, text="В стеке хранятся индексы" + ("" if self.is_brackets else "; подпись индекс:значение. Равные значения тоже убираются."), anchor="w", fill="#9eacc2", width=max(100, w - 36))
+        self.canvas.create_text(18, 280, text="В стеке хранятся индексы" + ("" if self.is_brackets else "; подпись индекс:значение. Равные значения тоже убираются."), anchor="w", fill=paint("#9eacc2"), width=max(100, w - 36))
 
     def close(self):
         self.pause()
@@ -212,6 +193,5 @@ class Visualizer:
 
 
 if __name__ == "__main__":
-    root = tk.Tk()
-    Visualizer(root)
-    root.mainloop()
+    from lessons_ui import launch_task
+    app = launch_task(3)

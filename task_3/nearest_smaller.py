@@ -1,7 +1,10 @@
 """Task 3.2: stdin is N followed by N integers; stdout contains indices."""
 import sys
 
-from algorithms import next_smaller_right
+if __package__:
+    from .algorithms import next_smaller_right
+else:
+    from algorithms import next_smaller_right
 
 
 def main():

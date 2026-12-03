@@ -1,0 +1,72 @@
+[
+  {
+    "task": 1,
+    "kind": "unit",
+    "returncode": 0,
+    "seconds": 3.9771176999202,
+    "tests": 3
+  },
+  {
+    "task": 1,
+    "kind": "gui",
+    "returncode": 0,
+    "seconds": 0.8985977000556886,
+    "tests": 1
+  },
+  {
+    "task": 2,
+    "kind": "unit",
+    "returncode": 0,
+    "seconds": 1.949844100046903,
+    "tests": 7
+  },
+  {
+    "task": 2,
+    "kind": "gui",
+    "returncode": 0,
+    "seconds": 2.066288199974224,
+    "tests": 1
+  },
+  {
+    "task": 3,
+    "kind": "unit",
+    "returncode": 0,
+    "seconds": 4.046939300023951,
+    "tests": 6
+  },
+  {
+    "task": 3,
+    "kind": "gui",
+    "returncode": 0,
+    "seconds": 2.0328972999705,
+    "tests": 1
+  },
+  {
+    "task": 4,
+    "kind": "unit",
+    "returncode": 0,
+    "seconds": 2.9336311999941245,
+    "tests": 8
+  },
+  {
+    "task": 4,
+    "kind": "gui",
+    "returncode": 0,
+    "seconds": 1.7300679000327364,
+    "tests": 1
+  },
+  {
+    "task": 5,
+    "kind": "unit",
+    "returncode": 0,
+    "seconds": 1.4982457999140024,
+    "tests": 8
+  },
+  {
+    "task": 5,
+    "kind": "gui",
+    "returncode": 0,
+    "seconds": 1.790293199941516,
+    "tests": 1
+  }
+]

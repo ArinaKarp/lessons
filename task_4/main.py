@@ -1,16 +1,25 @@
 """Interactive BST construction, inorder traversal and balance visualization."""
+from pathlib import Path
+import sys
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from lessons_ui import PlaybackMixin, enhance_view, paint, ui_font
 import tkinter as tk
+from tkinter import font as tkfont
 from tkinter import messagebox, ttk
 
-from algorithms import Tree, has_one_child, parse_values, visualization_steps
+from task_4.algorithms import Tree, has_one_child, parse_values, visualization_steps
 
 
-BG, PANEL, TEXT = "#101827", "#192438", "#e5edf9"
+BG, PANEL, TEXT = paint("#101827"), paint("#192438"), paint("#e5edf9")
 BRANCHES, BALANCE = "1. Вершины с одним ребёнком", "2. Сбалансированное ли дерево?"
 EXAMPLE = "7 3 2 1 9 5 4 6 8 0"
 
 
-class Visualizer:
+@enhance_view
+class Visualizer(PlaybackMixin):
     def __init__(self, root):
         self.root = root
         root.title("Задание 4 • Двоичное дерево поиска")
@@ -28,15 +37,10 @@ class Visualizer:
         self.result = tk.StringVar()
         self.stats = tk.StringVar()
         self.explanation = tk.StringVar()
-        style = ttk.Style(root)
-        style.theme_use("clam")
-        style.configure("TFrame", background=BG)
-        style.configure("TLabel", background=BG, foreground=TEXT, font=("Segoe UI", 10))
-        style.configure("TButton", padding=(12, 8), font=("Segoe UI", 10))
         body = ttk.Frame(root, padding=24)
         body.pack(fill="both", expand=True)
-        ttk.Label(body, text="TREES / ЗАДАНИЕ 04", foreground="#93c5fd", font=("Segoe UI", 11, "bold")).pack(anchor="w")
-        ttk.Label(body, text="От последовательности к дереву", font=("Segoe UI", 25, "bold")).pack(anchor="w", pady=(6, 14))
+        ttk.Label(body, text="ЗАДАНИЕ 04", foreground=paint("#93c5fd"), font=(ui_font(), 11, "bold")).pack(anchor="w")
+        ttk.Label(body, text="От последовательности к дереву", font=(ui_font(), 25, "bold")).pack(anchor="w", pady=(6, 14))
         row = ttk.Frame(body)
         row.pack(fill="x")
         mode = ttk.Combobox(row, textvariable=self.mode, values=[BRANCHES, BALANCE], state="readonly", width=37)
@@ -48,7 +52,7 @@ class Visualizer:
         row.pack(fill="x", pady=12)
         ttk.Label(row, text="Числа").pack(side="left", padx=(0, 10))
         ttk.Entry(row, textvariable=self.input).pack(side="left", fill="x", expand=True)
-        ttk.Label(body, text="Целые числа через пробел, в конце 0. Повторы пропускаются. Для анимации — до 100 чисел перед нулём.", foreground="#9eacc2", wraplength=950).pack(anchor="w")
+        ttk.Label(body, text="Целые числа через пробел, в конце 0. Повторы пропускаются. Для анимации — до 100 чисел перед нулём.", foreground=paint("#9eacc2"), wraplength=950).pack(anchor="w")
         ttk.Label(body, textvariable=self.explanation, wraplength=950).pack(anchor="w", pady=10)
         graph = ttk.Frame(body)
         graph.pack(fill="both", expand=True)
@@ -62,7 +66,7 @@ class Visualizer:
         horizontal.grid(row=1, column=0, sticky="ew")
         self.canvas.configure(xscrollcommand=horizontal.set, yscrollcommand=vertical.set)
         self.canvas.bind("<Configure>", lambda _: self.draw())
-        ttk.Label(body, text="Жёлтый — текущая вершина    Голубой — вставлена    Зелёный — ответ / баланс соблюдён    Розовый — дисбаланс", foreground="#9eacc2", wraplength=950).pack(anchor="w", pady=8)
+        ttk.Label(body, text="Жёлтый — текущая вершина    Голубой — вставлена    Зелёный — ответ / баланс соблюдён    Розовый — дисбаланс", foreground=paint("#9eacc2"), wraplength=950).pack(anchor="w", pady=8)
         row = ttk.Frame(body)
         row.pack(fill="x", pady=10)
         ttk.Button(row, text="Применить / сброс", command=self.reset).pack(side="left")
@@ -71,18 +75,12 @@ class Visualizer:
         ttk.Button(row, text="Шаг →", command=self.step_once).pack(side="left")
         ttk.Label(row, text="Скорость").pack(side="left", padx=(20, 8))
         ttk.Scale(row, from_=1, to=100, variable=self.speed).pack(side="left", fill="x", expand=True)
-        ttk.Label(body, textvariable=self.stats, font=("Segoe UI", 11, "bold")).pack(anchor="w", pady=5)
+        ttk.Label(body, textvariable=self.stats, font=(ui_font(), 11, "bold")).pack(anchor="w", pady=5)
         ttk.Label(body, textvariable=self.status, wraplength=950).pack(anchor="w", pady=5)
-        ttk.Label(body, textvariable=self.result, foreground="#34d399", wraplength=950).pack(anchor="w", pady=5)
+        ttk.Label(body, textvariable=self.result, foreground=paint("#34d399"), wraplength=950).pack(anchor="w", pady=5)
         root.protocol("WM_DELETE_WINDOW", self.close)
         self.reset()
 
-    def pause(self):
-        self.running = False
-        if self.timer is not None:
-            self.root.after_cancel(self.timer)
-            self.timer = None
-        self.play_button.configure(text="▶ Старт")
 
     def example(self):
         self.input.set(EXAMPLE)
@@ -124,7 +122,7 @@ class Visualizer:
         if self.finished:
             return
         try:
-            step = self.frame = next(self.iterator)
+            step = self.frame = self.next_step()
         except StopIteration:
             self.finished = True
             self.pause()
@@ -150,42 +148,29 @@ class Visualizer:
             selected = has_one_child(step.node)
             if selected:
                 self.found.append(key)
-            self.colors[step.node] = "#34d399" if selected else "#334155"
+            self.colors[step.node] = paint("#34d399") if selected else paint("#334155")
             self.status.set(f"Симметричный обход: вершина {key}, детей {count}. " + ("Добавляем в ответ." if selected else "Пропускаем."))
         else:
             left, right = step.left_height, step.right_height
             self.heights[step.node] = (1 + max(left, right), abs(left - right))
             if abs(left - right) > 1:
                 self.bad.add(step.node)
-            self.colors[step.node] = "#fb7185" if step.node in self.bad else "#34d399"
+            self.colors[step.node] = paint("#fb7185") if step.node in self.bad else paint("#34d399")
             self.status.set(f"Вершина {key}: hL = {left}, hR = {right}, h = {1 + max(left, right)}, разность = {abs(left - right)}. " + ("Дисбаланс!" if step.node in self.bad else "Баланс соблюдён."))
         self.stats.set(f"Шаги: {self.steps}    Вершины: {self.nodes}" + (f"    Нарушений баланса: {len(self.bad)}" if self.balance_mode else f"    Найдено: {len(self.found)}"))
         self.draw(follow=True)
 
-    def tick(self):
-        self.timer = None
-        if self.running:
-            self.advance()
-            if self.running:
-                self.timer = self.root.after(max(10, int(1010 - self.speed.get() * 10)), self.tick)
 
-    def toggle(self):
-        if self.running:
-            self.pause()
-        elif not self.finished:
-            self.running = True
-            self.play_button.configure(text="Ⅱ Пауза")
-            self.tick()
 
-    def step_once(self):
-        self.pause()
-        self.advance()
 
     def draw(self, follow=False):
         self.canvas.delete("all")
         if not hasattr(self, "tree"):
             return
         positions = {}
+        widths = {}
+        cursor = 40
+        font = tkfont.Font(self.root, font=(ui_font(), 11, 'bold'))
         stack = []
         node, depth = self.tree.root, 0
         while node is not None or stack:
@@ -193,9 +178,11 @@ class Visualizer:
                 stack.append((node, depth))
                 node, depth = node.left, depth + 1
             node, depth = stack.pop()
-            positions[node] = (60 + len(positions) * 78, 60 + depth * 90)
+            widths[node] = max(52, font.measure(str(node.key)) + 24)
+            positions[node] = (cursor + widths[node] / 2, 60 + depth * 90)
+            cursor += widths[node] + 24
             node, depth = node.right, depth + 1
-        width = max(self.canvas.winfo_width(), 120 + len(positions) * 78)
+        width = max(self.canvas.winfo_width(), cursor + 40)
         height = max(self.canvas.winfo_height(), 120 + max((y for _, y in positions.values()), default=0))
         self.canvas.configure(scrollregion=(0, 0, width, height))
         if not positions:
@@ -205,20 +192,20 @@ class Visualizer:
             for child, side in ((node.left, "L"), (node.right, "R")):
                 if child is not None:
                     cx, cy = positions[child]
-                    self.canvas.create_line(x, y + 22, cx, cy - 23, fill="#64748b", width=2)
-                    self.canvas.create_text((x + cx) / 2 + 10, (y + cy) / 2, text=side, fill="#9eacc2")
+                    self.canvas.create_line(x, y + 22, cx, cy - 23, fill=paint("#64748b"), width=2)
+                    self.canvas.create_text((x + cx) / 2 + 10, (y + cy) / 2, text=side, fill=paint("#9eacc2"))
         for node, (x, y) in positions.items():
-            color = self.colors.get(node, "#334155")
+            color = self.colors.get(node, paint("#334155"))
             current = self.frame and node is self.frame.node and not self.finished
             if current and self.frame.action in ("insert", "compare", "duplicate"):
-                color = "#60a5fa" if self.frame.action == "insert" else "#fbbf24"
-            self.canvas.create_oval(x - 26, y - 26, x + 26, y + 26, fill=color, outline="#fbbf24" if current else "#64748b", width=3 if current else 1)
+                color = paint("#60a5fa") if self.frame.action == "insert" else paint("#fbbf24")
+            self.canvas.create_oval(x - widths[node] / 2, y - 26, x + widths[node] / 2, y + 26, fill=color, outline=paint("#fbbf24") if current else paint("#64748b"), width=3 if current else 1, tags=(f"node-{id(node)}",))
             value = str(node.key)
-            label = value if len(value) <= 7 else value[:6] + "…"
-            self.canvas.create_text(x, y, text=label, fill=TEXT if color == "#334155" else BG, font=("Consolas", 11, "bold"))
+            label = value
+            self.canvas.create_text(x, y, text=label, fill=TEXT if color == paint("#334155") else BG, font=(ui_font(), 11, "bold"))
             if node in self.heights:
                 h, delta = self.heights[node]
-                self.canvas.create_text(x, y + 39, text=f"h={h}, Δ={delta}", fill="#fb7185" if node in self.bad else "#34d399", font=("Consolas", 9))
+                self.canvas.create_text(x, y + 39, text=f"h={h}, Δ={delta}", fill=paint("#fb7185") if node in self.bad else paint("#34d399"), font=("Consolas", 9))
         if follow and self.frame and self.frame.node in positions:
             x, y = positions[self.frame.node]
             view_w, view_h = self.canvas.winfo_width(), self.canvas.winfo_height()
@@ -234,6 +221,5 @@ class Visualizer:
 
 
 if __name__ == "__main__":
-    root = tk.Tk()
-    Visualizer(root)
-    root.mainloop()
+    from lessons_ui import launch_task
+    app = launch_task(4)

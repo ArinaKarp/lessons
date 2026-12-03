@@ -1,7 +1,10 @@
 """Task 5.1: city and shortest arrival time, one pair per output line."""
 import sys
 
-from algorithms import parse_exam, truck_arrivals
+if __package__:
+    from .algorithms import parse_exam, truck_arrivals
+else:
+    from algorithms import parse_exam, truck_arrivals
 
 
 def main():

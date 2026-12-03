@@ -1,0 +1,81 @@
+{'task': 1, 'kind': 'unit', 'returncode': 0, 'seconds': 3.9771176999202, 'tests': 3}
+test_known_counts (test_algorithms.SortingTests.test_known_counts) ... ok
+test_results_and_snapshots (test_algorithms.SortingTests.test_results_and_snapshots) ... ok
+test_steps_do_not_change_later (test_algorithms.SortingTests.test_steps_do_not_change_later) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.668s
+
+OK
+
+{'task': 1, 'kind': 'gui', 'returncode': 0, 'seconds': 0.8985977000556886, 'tests': 1}
+GUI smoke passed: controls, scheduling, reset, generators and all algorithms
+
+{'task': 2, 'kind': 'unit', 'returncode': 0, 'seconds': 1.949844100046903, 'tests': 7}
+test_console (test_strings.StringTests.test_console) ... ok
+test_events (test_strings.StringTests.test_events) ... ok
+test_examples (test_strings.StringTests.test_examples) ... ok
+test_exhaustive (test_strings.StringTests.test_exhaustive) ... ok
+test_maximum_and_linear_bound (test_strings.StringTests.test_maximum_and_linear_bound) ... ok
+test_random_and_prefix (test_strings.StringTests.test_random_and_prefix) ... ok
+test_validation (test_strings.StringTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.610s
+
+OK
+
+{'task': 2, 'kind': 'gui', 'returncode': 0, 'seconds': 2.066288199974224, 'tests': 1}
+GUI smoke passed: both tasks, drawing, timer, reset, invalid and long input
+
+{'task': 3, 'kind': 'unit', 'returncode': 0, 'seconds': 4.046939300023951, 'tests': 6}
+test_all_short_parentheses (test_stacks.StackTests.test_all_short_parentheses) ... ok
+test_cli (test_stacks.StackTests.test_cli) ... ok
+test_examples (test_stacks.StackTests.test_examples) ... ok
+test_invalid_parentheses (test_stacks.StackTests.test_invalid_parentheses) ... ok
+test_large_and_linear_events (test_stacks.StackTests.test_large_and_linear_events) ... ok
+test_smaller_edges_and_random (test_stacks.StackTests.test_smaller_edges_and_random) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.639s
+
+OK
+
+{'task': 3, 'kind': 'gui', 'returncode': 0, 'seconds': 2.0328972999705, 'tests': 1}
+GUI smoke passed: both tasks, stack replay, drawing, timer, reset and edge cases
+
+{'task': 4, 'kind': 'unit', 'returncode': 0, 'seconds': 2.9336311999941245, 'tests': 8}
+test_all_short_permutations (test_trees.TreeTests.test_all_short_permutations) ... ok
+test_cli (test_trees.TreeTests.test_cli) ... ok
+test_deep_tree_without_recursion (test_trees.TreeTests.test_deep_tree_without_recursion) ... ok
+test_empty_duplicates_and_terminator (test_trees.TreeTests.test_empty_duplicates_and_terminator) ... ok
+test_examples (test_trees.TreeTests.test_examples) ... ok
+test_internal_imbalance (test_trees.TreeTests.test_internal_imbalance) ... ok
+test_random_duplicates_and_negatives (test_trees.TreeTests.test_random_duplicates_and_negatives) ... ok
+test_stop_reading_at_zero (test_trees.TreeTests.test_stop_reading_at_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 2.561s
+
+OK
+
+{'task': 4, 'kind': 'gui', 'returncode': 0, 'seconds': 1.7300679000327364, 'tests': 1}
+GUI smoke passed: both tasks, tree drawing, heights, timer, reset and input validation
+
+{'task': 5, 'kind': 'unit', 'returncode': 0, 'seconds': 1.4982457999140024, 'tests': 8}
+test_all_small_graphs (test_graphs.GraphTests.test_all_small_graphs) ... ok
+test_cities_ties_and_capital (test_graphs.GraphTests.test_cities_ties_and_capital) ... ok
+test_cli (test_graphs.GraphTests.test_cli) ... ok
+test_examples (test_graphs.GraphTests.test_examples) ... ok
+test_maximum_constraints (test_graphs.GraphTests.test_maximum_constraints) ... ok
+test_random_against_independent_reference (test_graphs.GraphTests.test_random_against_independent_reference) ... ok
+test_school_edges_and_minimax (test_graphs.GraphTests.test_school_edges_and_minimax) ... ok
+test_validation (test_graphs.GraphTests.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.083s
+
+OK
+
+{'task': 5, 'kind': 'gui', 'returncode': 0, 'seconds': 1.790293199941516, 'tests': 1}
+GUI smoke passed: both graphs, matrix, results, ties, zero weights, timer and validation
