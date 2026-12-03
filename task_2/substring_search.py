@@ -1,7 +1,10 @@
 """Task 2.1: read S and T from stdin, print all zero-based occurrences."""
 import sys
 
-from algorithms import find_occurrences, read_strings
+if __package__:
+    from .algorithms import find_occurrences, read_strings
+else:
+    from algorithms import find_occurrences, read_strings
 
 
 def main():

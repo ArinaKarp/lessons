@@ -74,11 +74,7 @@ def minimum_right_shift(source: str, target: str) -> int:
     """
     if not source or len(source) != len(target):
         return -1
-    for index in occurrences(target + target, source):
-        if index < len(source):
-            return index
-        break
-    return -1
+    return next(occurrences(target + target, source), -1)
 
 
 def read_strings(stream) -> tuple[str, str]:

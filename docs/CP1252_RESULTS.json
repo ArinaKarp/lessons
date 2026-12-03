@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-12-03T22:40:14.119383+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)]",
+  "source_digest": "d97843f9300376ead9c05854f1a6da6685513947a970e0c95c2da5b2873a0689",
+  "groups": [
+    {
+      "task": 0,
+      "tests": [
+        {
+          "name": "test_integration.IntegrationTests.test_all_algorithm_imports_without_gui",
+          "status": "Passed",
+          "seconds": 0.26610279991291463,
+          "detail": ""
+        },
+        {
+          "name": "test_integration.IntegrationTests.test_corrupt_settings_fall_back_to_light",
+          "status": "Passed",
+          "seconds": 0.016313600004650652,
+          "detail": ""
+        },
+        {
+          "name": "test_integration.IntegrationTests.test_cp1252_diagnostic_stream",
+          "status": "Passed",
+          "seconds": 0.1660056000109762,
+          "detail": ""
+        },
+        {
+          "name": "test_integration.IntegrationTests.test_module_console_entry",
+          "status": "Passed",
+          "seconds": 0.2280216000508517,
+          "detail": ""
+        },
+        {
+          "name": "test_integration.IntegrationTests.test_report_and_digest",
+          "status": "Passed",
+          "seconds": 0.04436379997059703,
+          "detail": ""
+        },
+        {
+          "name": "test_integration.IntegrationTests.test_runner_classifies_real_outcomes",
+          "status": "Passed",
+          "seconds": 0.004860699991695583,
+          "detail": ""
+        },
+        {
+          "name": "test_integration.IntegrationTests.test_trace_ignores_artificial_line_positions",
+          "status": "Passed",
+          "seconds": 0.03487979993224144,
+          "detail": ""
+        }
+      ],
+      "coverage": {}
+    }
+  ],
+  "coverage_method": null,
+  "summary": {
+    "Passed": 7,
+    "Failed": 0,
+    "Skipped": 0,
+    "Error": 0,
+    "total": 7
+  },
+  "seconds": 1.7550392999546602
+}

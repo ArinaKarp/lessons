@@ -1,7 +1,10 @@
 """Task 4.1: print BST vertices with exactly one child, one key per line."""
 import sys
 
-from algorithms import build_bst, one_child_keys, read_values
+if __package__:
+    from .algorithms import build_bst, one_child_keys, read_values
+else:
+    from algorithms import build_bst, one_child_keys, read_values
 
 
 def main():

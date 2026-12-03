@@ -1,10 +1,17 @@
 """Run with: python task_1/main.py (Python 3.10+ and Tkinter)."""
 
 import random
+from pathlib import Path
+import sys
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from lessons_ui import PlaybackMixin, enhance_view, paint, ui_font
 import tkinter as tk
 from tkinter import messagebox, ttk
 
-from algorithms import ALGORITHMS, Step
+from task_1.algorithms import ALGORITHMS, Step
 
 
 INFO = {
@@ -12,13 +19,14 @@ INFO = {
     "Merge Sort": "Сортировка слиянием · деление и слияние половин · O(n log n) · память O(n) · устойчивая",
     "Quick Sort": "Быстрая сортировка · разделение по последнему элементу · среднее O(n log n), худшее O(n²) · неустойчивая",
 }
-BG = "#101827"
-PANEL = "#192438"
-TEXT = "#e5edf9"
-COLORS = {"normal": "#60a5fa", "compare": "#fbbf24", "write": "#fb7185", "fixed": "#34d399", "pivot": "#c084fc"}
+BG = paint("#101827")
+PANEL = paint("#192438")
+TEXT = paint("#e5edf9")
+COLORS = {"normal": paint("#60a5fa"), "compare": paint("#fbbf24"), "write": paint("#fb7185"), "fixed": paint("#34d399"), "pivot": paint("#c084fc")}
 
 
-class Visualizer:
+@enhance_view
+class Visualizer(PlaybackMixin):
     def __init__(self, root):
         self.root = root
         root.title("Задание 1 • Визуализация сортировок")
@@ -40,16 +48,10 @@ class Visualizer:
         self.status = tk.StringVar()
         self.stats = tk.StringVar()
         self.info = tk.StringVar()
-        style = ttk.Style(root)
-        style.theme_use("clam")
-        style.configure("TFrame", background=BG)
-        style.configure("TLabel", background=BG, foreground=TEXT, font=("Segoe UI", 10))
-        style.configure("TButton", font=("Segoe UI", 10), padding=(12, 8))
-        style.configure("TCheckbutton", background=BG, foreground=TEXT)
         outer = ttk.Frame(root, padding=24)
         outer.pack(fill="both", expand=True)
-        ttk.Label(outer, text="SORTING / ЗАДАНИЕ 01", font=("Segoe UI", 11, "bold"), foreground="#93c5fd").pack(anchor="w")
-        ttk.Label(outer, text="Алгоритмы в движении", font=("Segoe UI", 25, "bold")).pack(anchor="w", pady=(6, 18))
+        ttk.Label(outer, text="ЗАДАНИЕ 01", font=(ui_font(), 11, "bold"), foreground=paint("#93c5fd")).pack(anchor="w")
+        ttk.Label(outer, text="Алгоритмы в движении", font=(ui_font(), 25, "bold")).pack(anchor="w", pady=(6, 18))
         row = ttk.Frame(outer)
         row.pack(fill="x")
         ttk.Label(row, text="Алгоритм").pack(side="left", padx=(0, 8))
@@ -65,7 +67,7 @@ class Visualizer:
         ttk.Label(entry, text="Свой массив").pack(side="left", padx=(0, 10))
         ttk.Entry(entry, textvariable=self.input).pack(side="left", fill="x", expand=True)
         ttk.Button(entry, text="Применить", command=self.apply_input).pack(side="left", padx=(10, 0))
-        ttk.Label(outer, text="От 2 до 100 целых чисел (−999…999), через пробел или запятую.", foreground="#9eacc2").pack(anchor="w")
+        ttk.Label(outer, text="От 2 до 100 целых чисел (−999…999), через пробел или запятую.", foreground=paint("#9eacc2")).pack(anchor="w")
         self.canvas = tk.Canvas(outer, bg=PANEL, highlightthickness=0, height=285)
         self.canvas.pack(fill="both", expand=True, pady=(16, 10))
         self.canvas.bind("<Configure>", lambda _: self.draw())
@@ -82,21 +84,16 @@ class Visualizer:
         ttk.Label(controls, text="Скорость").pack(side="left", padx=(24, 8))
         ttk.Scale(controls, from_=1, to=100, variable=self.speed).pack(side="left", fill="x", expand=True)
         ttk.Label(controls, text="медленно → быстро").pack(side="left", padx=(8, 0))
-        ttk.Label(outer, textvariable=self.stats, font=("Segoe UI", 12, "bold")).pack(anchor="w")
+        ttk.Label(outer, textvariable=self.stats, font=(ui_font(), 12, "bold")).pack(anchor="w")
         ttk.Label(outer, textvariable=self.status, wraplength=880).pack(anchor="w", pady=8)
-        ttk.Label(outer, textvariable=self.info, foreground="#9eacc2", wraplength=900).pack(anchor="w")
+        ttk.Label(outer, textvariable=self.info, foreground=paint("#9eacc2"), wraplength=900).pack(anchor="w")
         root.protocol("WM_DELETE_WINDOW", self.close)
         self.generate()
 
-    def pause(self):
-        self.running = False
-        if self.timer is not None:
-            self.root.after_cancel(self.timer)
-            self.timer = None
-        self.play_button.configure(text="▶ Старт")
 
     def reset(self):
         self.pause()
+        self.input.set(" ".join(map(str, self.original)))
         self.iterator = ALGORITHMS[self.algorithm.get()](self.original)
         self.finished = False
         self.steps = 0
@@ -110,14 +107,17 @@ class Visualizer:
             if not 2 <= size <= 100:
                 raise ValueError
         except (ValueError, tk.TclError):
+            self.pause()
+            self.input_valid = False
+            self.update_controls()
             messagebox.showerror("Размер массива", "Введите целое число от 2 до 100.")
             return
         a = [random.randint(1, 99) for _ in range(size)]
         pattern = self.pattern.get()
         if pattern == "По возрастанию":
-            a.sort()
+            a = list(range(1, size + 1))
         elif pattern == "По убыванию":
-            a.sort(reverse=True)
+            a = list(range(size, 0, -1))
         elif pattern == "Повторы":
             a = [random.choice([10, 30, 50, 70]) for _ in range(size)]
         self.original = a
@@ -130,6 +130,9 @@ class Visualizer:
             if not 2 <= len(a) <= 100 or any(abs(x) > 999 for x in a):
                 raise ValueError
         except ValueError:
+            self.pause()
+            self.input_valid = False
+            self.update_controls()
             messagebox.showerror("Массив", "Нужно от 2 до 100 целых чисел в диапазоне −999…999.")
             return
         self.original = a
@@ -140,7 +143,7 @@ class Visualizer:
         if self.finished:
             return
         try:
-            self.frame = next(self.iterator)
+            self.frame = self.next_step()
             self.steps += 1
         except StopIteration:
             self.finished = True
@@ -150,30 +153,11 @@ class Visualizer:
             self.pause()
         self.refresh()
 
-    def tick(self):
-        self.timer = None
-        if not self.running:
-            return
-        self.advance()
-        if self.running:
-            self.timer = self.root.after(max(10, int(1010 - self.speed.get() * 10)), self.tick)
 
-    def toggle(self):
-        if self.running:
-            self.pause()
-            return
-        if self.finished:
-            self.reset()
-        self.running = True
-        self.play_button.configure(text="Ⅱ Пауза")
-        self.tick()
 
-    def step_once(self):
-        self.pause()
-        self.advance()
 
     def refresh(self):
-        self.stats.set(f"Шаги: {self.steps}     Сравнения: {self.frame.comparisons}     Записи в массив: {self.frame.writes}")
+        self.stats.set(f"Шаги: {self.steps}     Сравнения: {self.frame.comparisons}     Записи: {self.frame.writes}     Обмены: {self.frame.swaps}")
         self.status.set(self.frame.message)
         self.draw()
 
@@ -190,7 +174,7 @@ class Visualizer:
         top, bottom = 25, h - 30
         y = lambda value: bottom - (value - low) / span * (bottom - top)
         baseline = y(0)
-        self.canvas.create_line(20, baseline, w - 20, baseline, fill="#61718b")
+        self.canvas.create_line(20, baseline, w - 20, baseline, fill=paint("#61718b"))
         cell = (w - 40) / len(a)
         fixed, active = set(self.frame.fixed), set(self.frame.active)
         for i, value in enumerate(a):
@@ -206,7 +190,7 @@ class Visualizer:
             self.canvas.create_rectangle(x + 1, min(baseline, endpoint), x + cell - 2,
                                          max(baseline, endpoint) + (2 if value == 0 else 0), fill=color, outline="")
             if len(a) <= 35:
-                self.canvas.create_text(x + cell / 2, endpoint + (12 if value < 0 else -12), text=str(value), fill=TEXT, font=("Segoe UI", 9))
+                self.canvas.create_text(x + cell / 2, endpoint + (12 if value < 0 else -12), text=str(value), fill=TEXT, font=(ui_font(), 9))
 
     def close(self):
         self.pause()
@@ -214,5 +198,5 @@ class Visualizer:
 
 
 if __name__ == "__main__":
-    Visualizer(tk.Tk())
-    tk.mainloop()
+    from lessons_ui import launch_task
+    app = launch_task(1)

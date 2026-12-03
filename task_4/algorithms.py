@@ -26,7 +26,7 @@ class Tree:
     def insert_steps(self, value: int) -> Iterator[Step]:
         """Insert a nonzero key; equal keys do not create additional vertices."""
         if value == 0:
-            raise ValueError("Zero is an input terminator, not a tree key")
+            raise ValueError("Ноль завершает ввод и не может быть ключом дерева")
         if self.root is None:
             self.root = Node(value)
             yield Step("insert", self.root, value)
@@ -113,7 +113,7 @@ def read_values(lines: Iterable[str]) -> list[int]:
             if value == 0:
                 return values
             values.append(value)
-    raise ValueError("Input must end with zero")
+    raise ValueError("Ввод должен заканчиваться нулём")
 
 
 def parse_values(text: str) -> list[int]:

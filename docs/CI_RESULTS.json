@@ -1,0 +1,39 @@
+{
+  "run_id": 47220084739,
+  "revision": "f856a6c0bf61da6b4d50a83cc6963617a52f3781",
+  "url": "https://github.com/ArinaKarp/lessons/actions/runs/47220084739",
+  "jobs": [
+    {
+      "name": "Python 3.13 / windows-latest",
+      "id": 144659708894,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/ArinaKarp/lessons/actions/runs/47220084739/job/144659708894",
+      "test_summary": "{\"Passed\": 58, \"Failed\": 0, \"Skipped\": 0, \"Error\": 0, \"total\": 58}"
+    },
+    {
+      "name": "Python 3.10 / windows-latest",
+      "id": 144659709276,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/ArinaKarp/lessons/actions/runs/47220084739/job/144659709276",
+      "test_summary": "{\"Passed\": 58, \"Failed\": 0, \"Skipped\": 0, \"Error\": 0, \"total\": 58}"
+    },
+    {
+      "name": "Python 3.10 / ubuntu-latest",
+      "id": 144659709310,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/ArinaKarp/lessons/actions/runs/47220084739/job/144659709310",
+      "test_summary": "{\"Passed\": 58, \"Failed\": 0, \"Skipped\": 0, \"Error\": 0, \"total\": 58}"
+    },
+    {
+      "name": "Python 3.13 / ubuntu-latest",
+      "id": 144659709420,
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/ArinaKarp/lessons/actions/runs/47220084739/job/144659709420",
+      "test_summary": "{\"Passed\": 58, \"Failed\": 0, \"Skipped\": 0, \"Error\": 0, \"total\": 58}"
+    }
+  ]
+}

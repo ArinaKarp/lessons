@@ -1,13 +1,20 @@
 """Tkinter visualizations of Dijkstra and Floyd-Warshall."""
 import math
+from pathlib import Path
+import sys
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from lessons_ui import PlaybackMixin, enhance_view, paint, ui_font
 import tkinter as tk
 from tkinter import messagebox, ttk
 
-from algorithms import (adjacency, dijkstra_steps, distance_matrix, eccentricities,
+from task_5.algorithms import (adjacency, dijkstra_steps, distance_matrix, eccentricities,
                         floyd_steps, parse_exam, parse_school, select_school)
 
 
-BG, PANEL, TEXT = "#101827", "#192438", "#e5edf9"
+BG, PANEL, TEXT = paint("#101827"), paint("#192438"), paint("#e5edf9")
 EXAM, SCHOOL = "1. Доставка вариантов ЕГЭ", "2. Площадка для школы"
 EXAM_SAMPLE = "5 4 5 1\n1 2 3 4 5\n1 2 1\n2 3 10\n3 4 100\n4 5 100"
 SCHOOL_SAMPLE = "3 2\n1 2 1\n2 3 2"
@@ -17,7 +24,8 @@ def display(value):
     return "∞" if value == math.inf else str(value)
 
 
-class Visualizer:
+@enhance_view
+class Visualizer(PlaybackMixin):
     def __init__(self, root):
         self.root = root
         root.title("Задание 5 • Кратчайшие пути в графах")
@@ -34,15 +42,10 @@ class Visualizer:
         self.result = tk.StringVar()
         self.stats = tk.StringVar()
         self.explanation = tk.StringVar()
-        style = ttk.Style(root)
-        style.theme_use("clam")
-        style.configure("TFrame", background=BG)
-        style.configure("TLabel", background=BG, foreground=TEXT, font=("Segoe UI", 10))
-        style.configure("TButton", padding=(12, 8), font=("Segoe UI", 10))
         body = ttk.Frame(root, padding=20)
         body.pack(fill="both", expand=True)
-        ttk.Label(body, text="GRAPHS / ЗАДАНИЕ 05", foreground="#93c5fd", font=("Segoe UI", 11, "bold")).pack(anchor="w")
-        ttk.Label(body, text="Кратчайшие пути и центр графа", font=("Segoe UI", 24, "bold")).pack(anchor="w", pady=(5, 12))
+        ttk.Label(body, text="ЗАДАНИЕ 05", foreground=paint("#93c5fd"), font=(ui_font(), 11, "bold")).pack(anchor="w")
+        ttk.Label(body, text="Кратчайшие пути и центр графа", font=(ui_font(), 24, "bold")).pack(anchor="w", pady=(5, 12))
         row = ttk.Frame(body)
         row.pack(fill="x")
         mode = ttk.Combobox(row, textvariable=self.mode, values=[EXAM, SCHOOL], state="readonly", width=33)
@@ -52,7 +55,7 @@ class Visualizer:
         ttk.Button(row, text="Другой пример", command=self.alternative).pack(side="left")
         self.input = tk.Text(body, height=6, bg=PANEL, fg=TEXT, insertbackground=TEXT, font=("Consolas", 10), wrap="none")
         self.input.pack(fill="x", pady=10)
-        ttk.Label(body, text="Ввод в формате задачи. Для наглядной анимации: до 16 вершин и 40 дорог; для полных ограничений используйте консоль.", foreground="#9eacc2", wraplength=1060).pack(anchor="w")
+        ttk.Label(body, text="Ввод в формате задачи. Для наглядной анимации: до 16 вершин и 40 дорог; для полных ограничений используйте консоль.", foreground=paint("#9eacc2"), wraplength=1060).pack(anchor="w")
         ttk.Label(body, textvariable=self.explanation, wraplength=1060).pack(anchor="w", pady=8)
         self.tabs = ttk.Notebook(body)
         self.tabs.pack(fill="both", expand=True)
@@ -61,6 +64,9 @@ class Visualizer:
         self.tabs.add(graph_tab, text="Граф")
         self.tabs.add(table_tab, text="Таблица расстояний")
         self.canvas = tk.Canvas(graph_tab, bg=PANEL, highlightthickness=0, height=300)
+        graph_scroll = ttk.Scrollbar(graph_tab, orient="vertical", command=self.canvas.yview)
+        graph_scroll.pack(side="right", fill="y")
+        self.canvas.configure(yscrollcommand=graph_scroll.set)
         self.canvas.pack(fill="both", expand=True)
         self.canvas.bind("<Configure>", lambda _: self.draw())
         table_tab.rowconfigure(0, weight=1)
@@ -72,9 +78,9 @@ class Visualizer:
         horizontal = ttk.Scrollbar(table_tab, orient="horizontal", command=self.table.xview)
         horizontal.grid(row=1, column=0, sticky="ew")
         self.table.configure(yscrollcommand=vertical.set, xscrollcommand=horizontal.set)
-        self.table.tag_configure("active", background="#fef3c7", foreground="#101827")
-        self.table.tag_configure("done", background="#d1fae5", foreground="#101827")
-        ttk.Label(body, text="Жёлтый — текущая вершина / дорога    Зелёный — результат / улучшение    Фиолетовый — промежуточная вершина", foreground="#9eacc2", wraplength=1060).pack(anchor="w", pady=6)
+        self.table.tag_configure("active", background=paint("#fef3c7"), foreground=paint("#101827"))
+        self.table.tag_configure("done", background=paint("#d1fae5"), foreground=paint("#101827"))
+        ttk.Label(body, text="Жёлтый — текущая вершина / дорога    Зелёный — результат / улучшение    Фиолетовый — промежуточная вершина", foreground=paint("#9eacc2"), wraplength=1060).pack(anchor="w", pady=6)
         row = ttk.Frame(body)
         row.pack(fill="x", pady=8)
         ttk.Button(row, text="Применить / сброс", command=self.reset).pack(side="left")
@@ -83,18 +89,12 @@ class Visualizer:
         ttk.Button(row, text="Шаг →", command=self.step_once).pack(side="left")
         ttk.Label(row, text="Скорость").pack(side="left", padx=(20, 8))
         ttk.Scale(row, from_=1, to=100, variable=self.speed).pack(side="left", fill="x", expand=True)
-        ttk.Label(body, textvariable=self.stats, font=("Segoe UI", 11, "bold")).pack(anchor="w", pady=4)
+        ttk.Label(body, textvariable=self.stats, font=(ui_font(), 11, "bold")).pack(anchor="w", pady=4)
         ttk.Label(body, textvariable=self.status, wraplength=1060).pack(anchor="w", pady=4)
-        ttk.Label(body, textvariable=self.result, foreground="#34d399", wraplength=1060).pack(anchor="w", pady=4)
+        ttk.Label(body, textvariable=self.result, foreground=paint("#34d399"), wraplength=1060).pack(anchor="w", pady=4)
         root.protocol("WM_DELETE_WINDOW", self.close)
         self.example()
 
-    def pause(self):
-        self.running = False
-        if self.timer is not None:
-            self.root.after_cancel(self.timer)
-            self.timer = None
-        self.play_button.configure(text="▶ Старт")
 
     def set_input(self, text):
         self.input.delete("1.0", "end")
@@ -121,7 +121,7 @@ class Visualizer:
             if n > 16 or len(edges) > 40:
                 raise ValueError("Для анимации допустимы до 16 вершин и 40 дорог.")
         except ValueError as error:
-            messagebox.showerror("Ввод", str(error))
+            messagebox.showerror("Ввод", "Проверьте формат и ограничения выбранной задачи.\n" + (str(error) if "invalid literal" not in str(error) else "Все значения должны быть целыми числами."))
             return
         self.exam_mode = exam_mode
         self.n, self.edges = n, edges
@@ -182,7 +182,7 @@ class Visualizer:
         if self.finished:
             return
         try:
-            step = self.frame = next(self.iterator)
+            step = self.frame = self.next_step()
         except StopIteration:
             self.finish()
             return
@@ -201,24 +201,8 @@ class Visualizer:
         self.stats.set(f"Шаги: {self.steps}    Улучшения расстояний: {self.improvements}" + (f"    Обработано вершин: {len(self.settled)}" if self.exam_mode else ""))
         self.refresh()
 
-    def tick(self):
-        self.timer = None
-        if self.running:
-            self.advance()
-            if self.running:
-                self.timer = self.root.after(max(10, int(1010 - self.speed.get() * 10)), self.tick)
 
-    def toggle(self):
-        if self.running:
-            self.pause()
-        elif not self.finished:
-            self.running = True
-            self.play_button.configure(text="Ⅱ Пауза")
-            self.tick()
 
-    def step_once(self):
-        self.pause()
-        self.advance()
 
     def refresh(self):
         for vertex in range(1, self.n + 1):
@@ -249,6 +233,15 @@ class Visualizer:
                      for v in range(1, self.n + 1)}
         if self.n == 1:
             positions[1] = (cx, cy)
+        if self.n >= 8:
+            columns = math.ceil(math.sqrt(self.n))
+            rows = math.ceil(self.n / columns)
+            positions = {v: ((1 + (v - 1) % columns) * width / (columns + 1),
+                             55 + ((v - 1) // columns) * 100)
+                         for v in range(1, self.n + 1)}
+            self.canvas.configure(scrollregion=(0, 0, width, max(height, rows * 100 + 35)))
+        else:
+            self.canvas.configure(scrollregion=(0, 0, width, height))
         roads = {}
         for u, v, weight in self.edges:
             pair = tuple(sorted((u, v)))
@@ -257,43 +250,43 @@ class Visualizer:
         for (u, v), weight in roads.items():
             x, y = positions[u]
             vx, vy = positions[v]
-            color, thickness = "#64748b", 2
+            color, thickness = paint("#64748b"), 2
             if self.exam_mode and (self.parents[v] == u or self.parents[u] == v):
-                color = "#60a5fa"
+                color = paint("#60a5fa")
             if frame and frame.action == "relax" and {u, v} == {frame.node, frame.other}:
-                color, thickness = "#fbbf24", 4
+                color, thickness = paint("#fbbf24"), 4
             if u == v:
                 self.canvas.create_arc(x - 15, y - 53, x + 24, y - 8, start=0, extent=300, style="arc", outline=color, width=thickness)
-                self.canvas.create_text(x + 27, y - 42, text=str(weight), fill="#cbd5e1")
+                self.canvas.create_text(x + 27, y - 42, text=str(weight), fill=paint("#cbd5e1"))
             else:
                 self.canvas.create_line(x, y, vx, vy, fill=color, width=thickness)
-                self.canvas.create_text((x + vx) / 2 + 9, (y + vy) / 2 - 9, text=str(weight), fill="#cbd5e1", font=("Consolas", 10))
+                self.canvas.create_text((x + vx) / 2 + 9, (y + vy) / 2 - 9, text=str(weight), fill=paint("#cbd5e1"), font=("Consolas", 10))
         if frame and frame.action == "improve":
             for u, v in ((frame.node, frame.via), (frame.via, frame.other)):
-                self.canvas.create_line(*positions[u], *positions[v], fill="#c084fc", width=3, dash=(5, 4))
+                self.canvas.create_line(*positions[u], *positions[v], fill=paint("#c084fc"), width=3, dash=(5, 4))
         for vertex, (x, y) in positions.items():
-            color = "#60a5fa" if vertex in self.cities else "#334155"
+            color = paint("#60a5fa") if vertex in self.cities else paint("#334155")
             if self.exam_mode and vertex in self.settled:
-                color = "#34d399"
+                color = paint("#34d399")
             if vertex == self.selected:
-                color = "#34d399"
+                color = paint("#34d399")
             if frame:
                 if vertex == frame.node:
-                    color = "#fbbf24"
+                    color = paint("#fbbf24")
                 if vertex == frame.other:
-                    color = "#34d399"
+                    color = paint("#34d399")
                 if vertex == frame.via:
-                    color = "#c084fc"
+                    color = paint("#c084fc")
             draw_node = self.canvas.create_oval if vertex in self.cities else self.canvas.create_rectangle
             draw_node(x - 20, y - 20, x + 20, y + 20, fill=color,
-                      outline="#fbbf24" if vertex == self.capital else "#dbeafe",
+                      outline=paint("#fbbf24") if vertex == self.capital else paint("#dbeafe"),
                       width=4 if vertex == self.capital else 1)
-            self.canvas.create_text(x, y, text=str(vertex), fill=TEXT if color == "#334155" else BG, font=("Consolas", 12, "bold"))
+            self.canvas.create_text(x, y, text=str(vertex), fill=TEXT if color == paint("#334155") else BG, font=("Consolas", 12, "bold"))
             if self.exam_mode:
                 self.canvas.create_text(x, y + 32, text="d=" + display(self.distances[vertex]), fill=TEXT, font=("Consolas", 10))
             elif self.ecc:
                 self.canvas.create_text(x, y + 32, text="max=" + display(self.ecc[vertex]), fill=TEXT, font=("Consolas", 10))
-        self.canvas.create_text(12, 14, anchor="w", text="Вес дороги = время" if self.exam_mode else "Вес дороги = длина; пунктир — путь через k", fill="#9eacc2")
+        self.canvas.create_text(12, 14, anchor="w", text="Вес дороги = время" if self.exam_mode else "Вес дороги = длина; пунктир — путь через k", fill=paint("#9eacc2"))
 
     def close(self):
         self.pause()
@@ -301,6 +294,5 @@ class Visualizer:
 
 
 if __name__ == "__main__":
-    root = tk.Tk()
-    Visualizer(root)
-    root.mainloop()
+    from lessons_ui import launch_task
+    app = launch_task(5)

@@ -1,7 +1,10 @@
 """Task 3.1: stdin is one parenthesis string, stdout is the minimum deletions."""
 import sys
 
-from algorithms import minimum_deletions
+if __package__:
+    from .algorithms import minimum_deletions
+else:
+    from algorithms import minimum_deletions
 
 
 def main():

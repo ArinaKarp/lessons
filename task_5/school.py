@@ -1,7 +1,10 @@
 """Task 5.2: smallest-numbered vertex minimizing maximum shortest distance."""
 import sys
 
-from algorithms import parse_school, school_location
+if __package__:
+    from .algorithms import parse_school, school_location
+else:
+    from algorithms import parse_school, school_location
 
 
 def main():
