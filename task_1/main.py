@@ -11,7 +11,7 @@ from lessons_ui import PlaybackMixin, enhance_view, paint, ui_font
 import tkinter as tk
 from tkinter import messagebox, ttk
 
-from task_1.algorithms import ALGORITHMS, Step, COMPUTATIONS
+from task_1.algorithms import ALGORITHMS, Step
 
 
 INFO = {

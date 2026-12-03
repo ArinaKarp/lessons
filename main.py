@@ -2,12 +2,11 @@
 from __future__ import annotations
 
 import importlib
-from pathlib import Path
 import tkinter as tk
 from tkinter import ttk
 
 from lessons_ui import THEME, ui_font
-from run_tests import ROOT, source_digest
+from run_tests import ROOT
 from test_panel import TestingPanel
 
 TITLES = {1: "Сортировки", 2: "Алгоритмы на строках", 3: "Стек",
@@ -124,7 +123,7 @@ class LessonApp:
     def __init__(self, root: tk.Tk):
         self.root = root
         root.title("Lessons — лаборатория алгоритмов")
-        root.geometry("1440x900")
+        root.geometry(f"{min(1440, root.winfo_screenwidth()-80)}x{min(900, root.winfo_screenheight()-100)}")
         root.minsize(1000, 620)
         THEME.style(root)
         self.view = None
@@ -242,6 +241,8 @@ class LessonApp:
         self.notebook = notebook
         module = importlib.import_module(f"task_{task}.main")
         self.view = module.Visualizer(visual.host)
+        notebook.bind("<<NotebookTabChanged>>",
+                      lambda _: self.view.pause() if self.view and notebook.select() != str(visual) else None)
         body = next(child for child in visual.host.winfo_children() if isinstance(child, ttk.Frame))
         body.configure(padding=(16, 10))
         labels = [child for child in body.winfo_children() if isinstance(child, ttk.Label)]

@@ -315,10 +315,20 @@ class PlaybackMixin:
         self.copy_text(value)
 
     def copy_result(self):
-        if hasattr(self, "result"):
-            value = self.result.get()
-        else:
+        if not self.finished:
+            self.status.set("Сначала завершите вычисление, чтобы скопировать полный результат.")
+            return
+        task = view_task(self)
+        if task == 1:
             value = " ".join(map(str, self.frame.values))
+        elif task == 2:
+            value = str(self.shift_answer) if self.shift_mode else " ".join(map(str, self.matches))
+        elif task == 3:
+            value = str(len(self.removed)) if self.is_brackets else " ".join(map(str, self.answers))
+        elif task == 4:
+            value = ("NO" if self.bad else "YES") if self.balance_mode else "\n".join(map(str, self.found))
+        else:
+            value = "\n".join(f"{city} {time}" for city, time in self.arrivals) if self.exam_mode else str(self.selected)
         self.copy_text(value)
 
     def copy_text(self, value):

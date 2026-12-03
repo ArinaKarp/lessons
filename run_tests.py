@@ -4,7 +4,6 @@ from __future__ import annotations
 import argparse
 from datetime import datetime, timezone
 import hashlib
-import io
 import json
 import os
 from pathlib import Path
@@ -15,13 +14,14 @@ import tempfile
 import time
 import traceback
 import unittest
+from console_io import configure_utf8
 
 ROOT = Path(__file__).resolve().parent
 
 
 def source_digest() -> str:
     digest = hashlib.sha256()
-    files = [ROOT / "lessons_ui.py", ROOT / "main.py", ROOT / "run_tests.py"]
+    files = [ROOT / name for name in ("lessons_ui.py", "main.py", "run_tests.py", "console_io.py", "test_panel.py")]
     files += sorted(ROOT.glob("task_*/*.py")) + sorted(ROOT.glob("task_*/tests/*.py")) + sorted((ROOT / "tests").glob("*.py"))
     for path in files:
         if path.exists():
@@ -190,6 +190,7 @@ def run(tasks: list[int], output: Path, gui: bool = False, coverage: bool = Fals
 
 
 def main() -> int:
+    configure_utf8()
     parser = argparse.ArgumentParser(description="Тестирование Lessons")
     parser.add_argument("--task", type=int, choices=range(6))
     parser.add_argument("--worker", type=int, choices=range(6), help=argparse.SUPPRESS)

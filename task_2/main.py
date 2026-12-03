@@ -107,6 +107,7 @@ class Visualizer(PlaybackMixin):
         self.finished = True
         self.pause()
         if self.shift_mode:
+            self.shift_answer = shift if shift is not None else -1
             self.result.set(f"Минимальный сдвиг вправо: {shift if shift is not None else -1}")
         else:
             preview = " ".join(map(str, self.matches[:40]))

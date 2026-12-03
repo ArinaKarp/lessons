@@ -7,6 +7,7 @@ import platform
 import random
 import statistics
 import time
+from console_io import configure_utf8
 
 from task_1.algorithms import ALGORITHMS, COMPUTATIONS
 from task_2.algorithms import find_occurrences, kmp_steps, minimum_right_shift
@@ -42,6 +43,7 @@ def first_match(iterator):
 
 
 def main():
+    configure_utf8()
     rng=random.Random(801)
     values=[rng.randrange(-999,1000) for _ in range(300)]
     strings="a"*50000

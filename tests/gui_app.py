@@ -153,6 +153,34 @@ class AppTests(unittest.TestCase):
         labels=[view.canvas.itemcget(item,"text") for item in view.canvas.find_all() if view.canvas.type(item)=="text"]
         self.assertIn(str(10**30),labels)
 
+    def test_copy_full_results_not_preview(self):
+        self.app.navigate(3)
+        view=self.app.view
+        view.mode.set("2. Ближайший меньший")
+        view.input.set(" ".join(map(str,range(60,0,-1))))
+        view.reset()
+        while not view.finished:
+            view.step_once()
+        view.copy_result()
+        self.assertEqual(len(self.root.clipboard_get().split()),60)
+        self.app.navigate(2)
+        view=self.app.view
+        view.source.set("a"*80)
+        view.target.set("a")
+        view.reset()
+        while not view.finished:
+            view.step_once()
+        view.copy_result()
+        self.assertEqual(len(self.root.clipboard_get().split()),80)
+        view.mode.set("2. Циклический сдвиг")
+        view.source.set("abcde")
+        view.target.set("eabcd")
+        view.reset()
+        while not view.finished:
+            view.step_once()
+        view.copy_result()
+        self.assertEqual(self.root.clipboard_get(),"1")
+
     def test_themes_and_persistence(self):
         for task in range(1,6):
             self.app.navigate(task)

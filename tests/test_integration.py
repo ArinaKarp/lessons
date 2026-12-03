@@ -57,6 +57,13 @@ class IntegrationTests(unittest.TestCase):
         self.assertTrue(lines)
         self.assertTrue(all(isinstance(line,int) and line > 0 for line in lines))
 
+    def test_cp1252_diagnostic_stream(self):
+        environment=dict(os.environ,PYTHONIOENCODING="cp1252")
+        code="from console_io import configure_utf8; configure_utf8(); print('Проверка кириллицы')"
+        run=subprocess.run([sys.executable,"-c",code],cwd=ROOT,env=environment,
+                           capture_output=True,encoding="utf-8",check=True,timeout=10)
+        self.assertEqual(run.stdout,"Проверка кириллицы\n")
+
     def test_corrupt_settings_fall_back_to_light(self):
         with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"LESSONS_CONFIG_DIR":directory}):
             settings_path().write_text("invalid",encoding="utf-8")
