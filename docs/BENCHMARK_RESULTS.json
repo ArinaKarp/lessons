@@ -1,0 +1,93 @@
+{
+  "timestamp": "2026-12-03T22:28:07.537493+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "repetitions": 3,
+  "statistic": "median",
+  "animation_delay_included": false,
+  "results": [
+    {
+      "algorithm": "Bubble Sort",
+      "input": "300 integers, seed 801",
+      "api_ms": 7.885100087150931,
+      "generator_ms": 328.34440004080534,
+      "events": 67985
+    },
+    {
+      "algorithm": "Merge Sort",
+      "input": "300 integers, seed 801",
+      "api_ms": 1.1937000090256333,
+      "generator_ms": 21.080200094729662,
+      "events": 4869
+    },
+    {
+      "algorithm": "Quick Sort",
+      "input": "300 integers, seed 801",
+      "api_ms": 0.8341000648215413,
+      "generator_ms": 23.211799911223352,
+      "events": 4459
+    },
+    {
+      "algorithm": "Поиск подстроки",
+      "input": "S=50000, T=aa",
+      "api_ms": 121.95259996224195,
+      "generator_ms": 120.73269998654723,
+      "events": 99999
+    },
+    {
+      "algorithm": "Циклический сдвиг",
+      "input": "periodic length 50000, stop at first match",
+      "api_ms": 78.17700004670769,
+      "generator_ms": 91.47129999473691,
+      "events": 50002
+    },
+    {
+      "algorithm": "Получение ПСП",
+      "input": "96000 parentheses",
+      "api_ms": 104.26000005099922,
+      "generator_ms": 94.333800021559,
+      "events": 96001
+    },
+    {
+      "algorithm": "Ближайший меньший",
+      "input": "100000 integers, seed 801",
+      "api_ms": 264.4186000106856,
+      "generator_ms": 269.57900007255375,
+      "events": 299994
+    },
+    {
+      "algorithm": "Ветки дерева",
+      "input": "400 increasing keys incl. BST construction",
+      "api_ms": 96.97750001214445,
+      "generator_ms": 105.73260008823127,
+      "events": 80600
+    },
+    {
+      "algorithm": "Баланс дерева",
+      "input": "400 increasing keys incl. BST construction",
+      "api_ms": 107.67709999345243,
+      "generator_ms": 107.67800000030547,
+      "events": 80600
+    },
+    {
+      "algorithm": "ЕГЭ",
+      "input": "N=1000 M=10000 K=1000",
+      "api_ms": 8.472500019706786,
+      "generator_ms": 7.5252000242471695,
+      "events": 1999
+    },
+    {
+      "algorithm": "Инфраструктура",
+      "input": "N=100 M=10000",
+      "api_ms": 114.97380002401769,
+      "generator_ms": 114.11339999176562,
+      "events": 100
+    }
+  ],
+  "notes": [
+    "API and generator runs are separate measurements, not additive.",
+    "Non-sorting APIs share lazy event kernels; their API time includes event creation.",
+    "Sorting frames copy arrays; large sorting benchmarks use pure APIs.",
+    "BST construction and traversal are explicitly both included.",
+    "Rendering times are measured separately in GUI_RESULTS.json."
+  ]
+}

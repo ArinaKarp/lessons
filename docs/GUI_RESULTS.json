@@ -1,0 +1,193 @@
+{
+  "timestamp": "2026-12-03T22:43:31.921486+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "testsRun": 11,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "tests": [
+    {
+      "name": "__main__.AppTests.test_copy_full_results_not_preview",
+      "status": "Passed",
+      "seconds": 0.9097942999796942,
+      "detail": ""
+    },
+    {
+      "name": "__main__.AppTests.test_invalid_input_and_recovery",
+      "status": "Passed",
+      "seconds": 1.0069885000120848,
+      "detail": ""
+    },
+    {
+      "name": "__main__.AppTests.test_navigation_and_timer_cleanup",
+      "status": "Passed",
+      "seconds": 3.983876399928704,
+      "detail": ""
+    },
+    {
+      "name": "__main__.AppTests.test_resolutions_and_tk_scale",
+      "status": "Passed",
+      "seconds": 9.475602500024252,
+      "detail": ""
+    },
+    {
+      "name": "__main__.AppTests.test_sorting_history_and_fast_mode",
+      "status": "Passed",
+      "seconds": 15.458375100046396,
+      "detail": ""
+    },
+    {
+      "name": "__main__.AppTests.test_standalone_entry_points",
+      "status": "Passed",
+      "seconds": 8.18739849992562,
+      "detail": ""
+    },
+    {
+      "name": "__main__.AppTests.test_string_scroll_and_tree_zoom",
+      "status": "Passed",
+      "seconds": 0.839962099911645,
+      "detail": ""
+    },
+    {
+      "name": "__main__.AppTests.test_test_screen_async_and_export",
+      "status": "Passed",
+      "seconds": 6.118311799946241,
+      "detail": ""
+    },
+    {
+      "name": "__main__.AppTests.test_themes_and_persistence",
+      "status": "Passed",
+      "seconds": 2.73858719994314,
+      "detail": ""
+    },
+    {
+      "name": "__main__.AppTests.test_window_close_during_animation",
+      "status": "Passed",
+      "seconds": 1.2453101000282913,
+      "detail": ""
+    },
+    {
+      "name": "__main__.AppTests.test_z_real_screenshots",
+      "status": "Passed",
+      "seconds": 6.967505399952643,
+      "detail": ""
+    }
+  ],
+  "observations": [
+    {
+      "requested": [
+        1280,
+        720
+      ],
+      "actual": [
+        1280,
+        720
+      ]
+    },
+    {
+      "requested": [
+        1920,
+        1080
+      ],
+      "actual": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "requested": [
+        2560,
+        1440
+      ],
+      "actual": [
+        2560,
+        1440
+      ]
+    },
+    {
+      "tk_scale_factor": 1.25,
+      "note": "Tk scaling simulation; OS display settings unchanged"
+    },
+    {
+      "tk_scale_factor": 1.5,
+      "note": "Tk scaling simulation; OS display settings unchanged"
+    },
+    {
+      "task": 1,
+      "theme": "light",
+      "steps": 10,
+      "generator_ms": 0.10850001126527786,
+      "render_ms": 0.623399973846972
+    },
+    {
+      "task": 2,
+      "theme": "light",
+      "steps": 10,
+      "generator_ms": 0.0641997903585434,
+      "render_ms": 0.6103003397583961
+    },
+    {
+      "task": 3,
+      "theme": "light",
+      "steps": 7,
+      "generator_ms": 0.05100003909319639,
+      "render_ms": 0.4993998445570469
+    },
+    {
+      "task": 4,
+      "theme": "light",
+      "steps": 10,
+      "generator_ms": 0.0956997973844409,
+      "render_ms": 9.210600168444216
+    },
+    {
+      "task": 5,
+      "theme": "light",
+      "steps": 9,
+      "generator_ms": 0.0839998247101903,
+      "render_ms": 0.5483999848365784
+    },
+    {
+      "task": 1,
+      "theme": "dark",
+      "steps": 10,
+      "generator_ms": 0.1012999564409256,
+      "render_ms": 0.6305000279098749
+    },
+    {
+      "task": 2,
+      "theme": "dark",
+      "steps": 10,
+      "generator_ms": 0.05979964043945074,
+      "render_ms": 0.5885000573471189
+    },
+    {
+      "task": 3,
+      "theme": "dark",
+      "steps": 7,
+      "generator_ms": 0.04680000711232424,
+      "render_ms": 0.5132999503985047
+    },
+    {
+      "task": 4,
+      "theme": "dark",
+      "steps": 10,
+      "generator_ms": 0.08450006134808064,
+      "render_ms": 11.001399718225002
+    },
+    {
+      "task": 5,
+      "theme": "dark",
+      "steps": 9,
+      "generator_ms": 0.08880044333636761,
+      "render_ms": 0.6741000106558204
+    },
+    {
+      "screenshots": "14 real desktop window captures, 1280x720"
+    }
+  ],
+  "limitations": [
+    "Linux GUI not run locally",
+    "Windows OS-level DPI not changed; Tk scaling simulated"
+  ]
+}

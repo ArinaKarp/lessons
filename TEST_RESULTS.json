@@ -1,0 +1,497 @@
+{
+  "timestamp": "2026-12-03T22:42:30.996054+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)]",
+  "source_digest": "2de9024b0e15a3c690a96e81ee09f434d6aa33386f00850269aa62c08f61c8cb",
+  "groups": [
+    {
+      "task": 0,
+      "tests": [
+        {
+          "name": "test_integration.IntegrationTests.test_all_algorithm_imports_without_gui",
+          "status": "Passed",
+          "seconds": 0.2668257999466732,
+          "detail": ""
+        },
+        {
+          "name": "test_integration.IntegrationTests.test_corrupt_settings_fall_back_to_light",
+          "status": "Passed",
+          "seconds": 0.014744499931111932,
+          "detail": ""
+        },
+        {
+          "name": "test_integration.IntegrationTests.test_cp1252_diagnostic_stream",
+          "status": "Passed",
+          "seconds": 0.17006249993573874,
+          "detail": ""
+        },
+        {
+          "name": "test_integration.IntegrationTests.test_module_console_entry",
+          "status": "Passed",
+          "seconds": 0.2178062000311911,
+          "detail": ""
+        },
+        {
+          "name": "test_integration.IntegrationTests.test_report_and_digest",
+          "status": "Passed",
+          "seconds": 0.05150060006417334,
+          "detail": ""
+        },
+        {
+          "name": "test_integration.IntegrationTests.test_runner_classifies_real_outcomes",
+          "status": "Passed",
+          "seconds": 0.004503700067289174,
+          "detail": ""
+        },
+        {
+          "name": "test_integration.IntegrationTests.test_trace_ignores_artificial_line_positions",
+          "status": "Passed",
+          "seconds": 0.03553510003257543,
+          "detail": ""
+        },
+        {
+          "name": "__main__.AppTests.test_copy_full_results_not_preview",
+          "status": "Passed",
+          "seconds": 0.9097942999796942,
+          "detail": ""
+        },
+        {
+          "name": "__main__.AppTests.test_invalid_input_and_recovery",
+          "status": "Passed",
+          "seconds": 1.0069885000120848,
+          "detail": ""
+        },
+        {
+          "name": "__main__.AppTests.test_navigation_and_timer_cleanup",
+          "status": "Passed",
+          "seconds": 3.983876399928704,
+          "detail": ""
+        },
+        {
+          "name": "__main__.AppTests.test_resolutions_and_tk_scale",
+          "status": "Passed",
+          "seconds": 9.475602500024252,
+          "detail": ""
+        },
+        {
+          "name": "__main__.AppTests.test_sorting_history_and_fast_mode",
+          "status": "Passed",
+          "seconds": 15.458375100046396,
+          "detail": ""
+        },
+        {
+          "name": "__main__.AppTests.test_standalone_entry_points",
+          "status": "Passed",
+          "seconds": 8.18739849992562,
+          "detail": ""
+        },
+        {
+          "name": "__main__.AppTests.test_string_scroll_and_tree_zoom",
+          "status": "Passed",
+          "seconds": 0.839962099911645,
+          "detail": ""
+        },
+        {
+          "name": "__main__.AppTests.test_test_screen_async_and_export",
+          "status": "Passed",
+          "seconds": 6.118311799946241,
+          "detail": ""
+        },
+        {
+          "name": "__main__.AppTests.test_themes_and_persistence",
+          "status": "Passed",
+          "seconds": 2.73858719994314,
+          "detail": ""
+        },
+        {
+          "name": "__main__.AppTests.test_window_close_during_animation",
+          "status": "Passed",
+          "seconds": 1.2453101000282913,
+          "detail": ""
+        },
+        {
+          "name": "__main__.AppTests.test_z_real_screenshots",
+          "status": "Passed",
+          "seconds": 6.967505399952643,
+          "detail": ""
+        }
+      ],
+      "coverage": {}
+    },
+    {
+      "task": 1,
+      "tests": [
+        {
+          "name": "test_algorithms.SortingTests.test_known_counts",
+          "status": "Passed",
+          "seconds": 0.00029630004428327084,
+          "detail": ""
+        },
+        {
+          "name": "test_algorithms.SortingTests.test_results_and_snapshots",
+          "status": "Passed",
+          "seconds": 3.9097632999764755,
+          "detail": ""
+        },
+        {
+          "name": "test_algorithms.SortingTests.test_steps_do_not_change_later",
+          "status": "Passed",
+          "seconds": 0.0002036000369116664,
+          "detail": ""
+        },
+        {
+          "name": "test_regressions.SortingRegressionTests.test_classic_quick_partition_and_early_bubble_exit",
+          "status": "Passed",
+          "seconds": 0.0050926998956128955,
+          "detail": ""
+        },
+        {
+          "name": "test_regressions.SortingRegressionTests.test_console_entry_points",
+          "status": "Passed",
+          "seconds": 0.7983636999269947,
+          "detail": ""
+        },
+        {
+          "name": "test_regressions.SortingRegressionTests.test_defensive_kernel_contract",
+          "status": "Passed",
+          "seconds": 6.340001709759235e-05,
+          "detail": ""
+        },
+        {
+          "name": "test_regressions.SortingRegressionTests.test_degenerate_quick_without_recursion",
+          "status": "Passed",
+          "seconds": 0.4621988000581041,
+          "detail": ""
+        },
+        {
+          "name": "test_regressions.SortingRegressionTests.test_large_pure_computations",
+          "status": "Passed",
+          "seconds": 0.3825910999439657,
+          "detail": ""
+        },
+        {
+          "name": "test_regressions.SortingRegressionTests.test_metrics_are_distinct",
+          "status": "Passed",
+          "seconds": 0.00023360003251582384,
+          "detail": ""
+        },
+        {
+          "name": "test_regressions.SortingRegressionTests.test_pure_and_visual_results",
+          "status": "Passed",
+          "seconds": 0.45136450009886175,
+          "detail": ""
+        },
+        {
+          "name": "test_regressions.SortingRegressionTests.test_pure_path_does_not_allocate_visual_frames",
+          "status": "Passed",
+          "seconds": 0.0012118000304326415,
+          "detail": ""
+        },
+        {
+          "name": "task_1\\tests\\gui_smoke.py",
+          "status": "Passed",
+          "seconds": 0.9639819000149146,
+          "detail": "GUI smoke passed: controls, scheduling, reset, generators and all algorithms\n"
+        }
+      ],
+      "coverage": {}
+    },
+    {
+      "task": 2,
+      "tests": [
+        {
+          "name": "test_regressions.StringRegressionTests.test_long_periodic_shift",
+          "status": "Passed",
+          "seconds": 0.17695170000661165,
+          "detail": ""
+        },
+        {
+          "name": "test_regressions.StringRegressionTests.test_required_examples",
+          "status": "Passed",
+          "seconds": 0.000206699944101274,
+          "detail": ""
+        },
+        {
+          "name": "test_regressions.StringRegressionTests.test_required_right_shifts",
+          "status": "Passed",
+          "seconds": 0.00019120005890727043,
+          "detail": ""
+        },
+        {
+          "name": "test_regressions.StringRegressionTests.test_supplied_prefix_has_same_events",
+          "status": "Passed",
+          "seconds": 7.409998215734959e-05,
+          "detail": ""
+        },
+        {
+          "name": "test_strings.StringTests.test_console",
+          "status": "Passed",
+          "seconds": 0.8718145999591798,
+          "detail": ""
+        },
+        {
+          "name": "test_strings.StringTests.test_events",
+          "status": "Passed",
+          "seconds": 0.00013990001752972603,
+          "detail": ""
+        },
+        {
+          "name": "test_strings.StringTests.test_examples",
+          "status": "Passed",
+          "seconds": 0.0001588999293744564,
+          "detail": ""
+        },
+        {
+          "name": "test_strings.StringTests.test_exhaustive",
+          "status": "Passed",
+          "seconds": 0.0912047999445349,
+          "detail": ""
+        },
+        {
+          "name": "test_strings.StringTests.test_maximum_and_linear_bound",
+          "status": "Passed",
+          "seconds": 0.6094562999205664,
+          "detail": ""
+        },
+        {
+          "name": "test_strings.StringTests.test_random_and_prefix",
+          "status": "Passed",
+          "seconds": 0.09576279995962977,
+          "detail": ""
+        },
+        {
+          "name": "test_strings.StringTests.test_validation",
+          "status": "Passed",
+          "seconds": 0.0003030999796465039,
+          "detail": ""
+        },
+        {
+          "name": "task_2\\tests\\gui_smoke.py",
+          "status": "Passed",
+          "seconds": 2.1795991000253707,
+          "detail": "GUI smoke passed: both tasks, drawing, timer, reset, invalid and long input\n"
+        }
+      ],
+      "coverage": {}
+    },
+    {
+      "task": 3,
+      "tests": [
+        {
+          "name": "test_regressions.StackRegressionTests.test_required_brackets",
+          "status": "Passed",
+          "seconds": 0.00023290002718567848,
+          "detail": ""
+        },
+        {
+          "name": "test_regressions.StackRegressionTests.test_required_strict_indices",
+          "status": "Passed",
+          "seconds": 0.00013619998935610056,
+          "detail": ""
+        },
+        {
+          "name": "test_stacks.StackTests.test_all_short_parentheses",
+          "status": "Passed",
+          "seconds": 0.44122269994113594,
+          "detail": ""
+        },
+        {
+          "name": "test_stacks.StackTests.test_cli",
+          "status": "Passed",
+          "seconds": 1.295332899899222,
+          "detail": ""
+        },
+        {
+          "name": "test_stacks.StackTests.test_examples",
+          "status": "Passed",
+          "seconds": 0.00010619999375194311,
+          "detail": ""
+        },
+        {
+          "name": "test_stacks.StackTests.test_invalid_parentheses",
+          "status": "Passed",
+          "seconds": 0.00014230003580451012,
+          "detail": ""
+        },
+        {
+          "name": "test_stacks.StackTests.test_large_and_linear_events",
+          "status": "Passed",
+          "seconds": 1.5164108000462875,
+          "detail": ""
+        },
+        {
+          "name": "test_stacks.StackTests.test_smaller_edges_and_random",
+          "status": "Passed",
+          "seconds": 0.2494789999909699,
+          "detail": ""
+        },
+        {
+          "name": "task_3\\tests\\gui_smoke.py",
+          "status": "Passed",
+          "seconds": 2.224982500076294,
+          "detail": "GUI smoke passed: both tasks, stack replay, drawing, timer, reset and edge cases\n"
+        }
+      ],
+      "coverage": {}
+    },
+    {
+      "task": 4,
+      "tests": [
+        {
+          "name": "test_regressions.TreeRegressionTests.test_left_chain_and_no_branches",
+          "status": "Passed",
+          "seconds": 0.00017709995154291391,
+          "detail": ""
+        },
+        {
+          "name": "test_regressions.TreeRegressionTests.test_required_balance",
+          "status": "Passed",
+          "seconds": 0.0002506999298930168,
+          "detail": ""
+        },
+        {
+          "name": "test_regressions.TreeRegressionTests.test_visualization_build_matches_pure",
+          "status": "Passed",
+          "seconds": 0.00018780003301799297,
+          "detail": ""
+        },
+        {
+          "name": "test_trees.TreeTests.test_all_short_permutations",
+          "status": "Passed",
+          "seconds": 0.056359499925747514,
+          "detail": ""
+        },
+        {
+          "name": "test_trees.TreeTests.test_cli",
+          "status": "Passed",
+          "seconds": 1.6047435998916626,
+          "detail": ""
+        },
+        {
+          "name": "test_trees.TreeTests.test_deep_tree_without_recursion",
+          "status": "Passed",
+          "seconds": 0.9734146000118926,
+          "detail": ""
+        },
+        {
+          "name": "test_trees.TreeTests.test_empty_duplicates_and_terminator",
+          "status": "Passed",
+          "seconds": 0.00015549990348517895,
+          "detail": ""
+        },
+        {
+          "name": "test_trees.TreeTests.test_examples",
+          "status": "Passed",
+          "seconds": 0.00013609998859465122,
+          "detail": ""
+        },
+        {
+          "name": "test_trees.TreeTests.test_internal_imbalance",
+          "status": "Passed",
+          "seconds": 7.140007801353931e-05,
+          "detail": ""
+        },
+        {
+          "name": "test_trees.TreeTests.test_random_duplicates_and_negatives",
+          "status": "Passed",
+          "seconds": 0.07658990006893873,
+          "detail": ""
+        },
+        {
+          "name": "test_trees.TreeTests.test_stop_reading_at_zero",
+          "status": "Passed",
+          "seconds": 3.630004357546568e-05,
+          "detail": ""
+        },
+        {
+          "name": "task_4\\tests\\gui_smoke.py",
+          "status": "Passed",
+          "seconds": 1.9853139999322593,
+          "detail": "GUI smoke passed: both tasks, tree drawing, heights, timer, reset and input validation\n"
+        }
+      ],
+      "coverage": {}
+    },
+    {
+      "task": 5,
+      "tests": [
+        {
+          "name": "test_graphs.GraphTests.test_all_small_graphs",
+          "status": "Passed",
+          "seconds": 0.004436100018210709,
+          "detail": ""
+        },
+        {
+          "name": "test_graphs.GraphTests.test_cities_ties_and_capital",
+          "status": "Passed",
+          "seconds": 0.0002245999639853835,
+          "detail": ""
+        },
+        {
+          "name": "test_graphs.GraphTests.test_cli",
+          "status": "Passed",
+          "seconds": 0.9382571999449283,
+          "detail": ""
+        },
+        {
+          "name": "test_graphs.GraphTests.test_examples",
+          "status": "Passed",
+          "seconds": 0.0002215000567957759,
+          "detail": ""
+        },
+        {
+          "name": "test_graphs.GraphTests.test_maximum_constraints",
+          "status": "Passed",
+          "seconds": 0.1330727000022307,
+          "detail": ""
+        },
+        {
+          "name": "test_graphs.GraphTests.test_random_against_independent_reference",
+          "status": "Passed",
+          "seconds": 0.06925029994454235,
+          "detail": ""
+        },
+        {
+          "name": "test_graphs.GraphTests.test_school_edges_and_minimax",
+          "status": "Passed",
+          "seconds": 0.0003253000322729349,
+          "detail": ""
+        },
+        {
+          "name": "test_graphs.GraphTests.test_validation",
+          "status": "Passed",
+          "seconds": 0.00023520004469901323,
+          "detail": ""
+        },
+        {
+          "name": "test_regressions.GraphRegressionTests.test_route_through_village_and_unreachable_village",
+          "status": "Passed",
+          "seconds": 0.00011539994738996029,
+          "detail": ""
+        },
+        {
+          "name": "test_regressions.GraphRegressionTests.test_validation_bounds",
+          "status": "Passed",
+          "seconds": 0.00026210001669824123,
+          "detail": ""
+        },
+        {
+          "name": "task_5\\tests\\gui_smoke.py",
+          "status": "Passed",
+          "seconds": 2.1104297999991104,
+          "detail": "GUI smoke passed: both graphs, matrix, results, ties, zero weights, timer and validation\n"
+        }
+      ],
+      "coverage": {}
+    }
+  ],
+  "coverage_method": null,
+  "summary": {
+    "Passed": 74,
+    "Failed": 0,
+    "Skipped": 0,
+    "Error": 0,
+    "total": 74
+  },
+  "seconds": 88.40289290004876
+}
